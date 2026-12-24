@@ -50,7 +50,7 @@ jobs:
 
       - name: Fetch Secrets from AWS Secrets Manager
         if: ${{ vars.SECRETS_ARN_TERRAFORM != '' }}
-        uses: aws-actions/aws-secretsmanager-get-secrets@2cb1a461cbd4865ac4299648312e4704c646cd53 #v3.0.1
+        uses: aws-actions/aws-secretsmanager-get-secrets@bead814eeb03652a37ff9666716466c9148f14c5 #v4.0.1
         with:
           secret-ids: |
             ${{ vars.SECRETS_ARN_TERRAFORM }}
