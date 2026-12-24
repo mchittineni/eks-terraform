@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: terraform
+    directories:
+      - /
+      - /modules/aws/*
+      - /modules/monitoring/centralized
+    schedule:
+      interval: monthly
+    groups:
+      terraform:
+        patterns: ["*"]
+        update-types: [minor, patch]
