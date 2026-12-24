@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
       - name: Set up Node.js (for Architecture Diagram Generator)
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7.0.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: 24
 
@@ -43,7 +43,7 @@ jobs:
 
       - name: Configure AWS Credentials
         if: ${{ vars.AWS_DEPLOYMENT_ARN != '' }}
-        uses: aws-actions/configure-aws-credentials@cbe3b392738ccf3f987d68400dafcf4b0624a56c #6.2.4
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 #6.3.3
         with:
           role-to-assume: ${{ vars.AWS_DEPLOYMENT_ARN }}
           aws-region: ${{ vars.AWS_DEPLOYMENT_REGION || 'us-east-1' }}
@@ -96,7 +96,7 @@ jobs:
 
       - name: Upload Deployed Diagram & Output Artifacts
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: applied-architecture-and-outputs
           path: |
