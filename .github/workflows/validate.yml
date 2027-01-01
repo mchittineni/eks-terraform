@@ -49,6 +49,9 @@ jobs:
         run: tflint --version
 
       - name: TFLint Init
+        env:
+          # Anonymous GitHub API calls share a low rate limit per runner IP.
+          GITHUB_TOKEN: ${{ github.token }}
         run: tflint --init --config=.tflint.hcl
 
       - name: Run TFLint
